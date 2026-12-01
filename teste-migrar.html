@@ -3,8 +3,8 @@
 <title>Teste da migração</title><meta name="robots" content="noindex">
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:5vh auto;padding:0 1rem}pre{background:#eee;color:#111;padding:.7rem;white-space:pre-wrap}</style></head>
 <body>
-<h1>Teste da migração (tamanho)</h1>
-<p>Clique em Testar, espere 20 s e cole aqui o texto da caixa cinza <b>e</b> o da janelinha.</p>
+<h1>Teste da migração (registros)</h1>
+<p>Clique em Testar, espere 25 s e cole aqui o texto da caixa cinza <b>e</b> o da janelinha.</p>
 <button id="b" style="font-size:1.1rem;padding:.5rem 1rem">Testar</button>
 <pre id="log">(aguardando)</pre>
 <script>
@@ -12,13 +12,13 @@ var log = document.getElementById("log"), linhas = [], t0 = Date.now(), w = null
 function p(t) { linhas.push(((Date.now() - t0) / 1000).toFixed(1) + "s " + t); log.textContent = linhas.join("\n"); }
 addEventListener("message", function (e) {
   var d = e.data || {};
-  p("MENSAGEM de " + e.origin + " | via " + d.via + " | MB " + (d.mb || 0).toFixed ? "MB " + Number(d.mb).toFixed(3) : "" );
-  p("   registros: " + d.registros + " | recebido: " + (d.dados ? (d.dados.length / 1048576).toFixed(1) + " MB" : "-"));
+  p("OK " + (d.via || d.tipo) + " | origem " + e.origin + " | registros: " + (d.banco ? d.banco.length : d.registros) + (d.banco && d.banco[0] ? " | tipos: " + d.banco.map(function (r) { return r.tipo; }).join(",") : ""));
 });
+addEventListener("messageerror", function (e) { p("MESSAGEERROR (mensagem não decodificou) de " + e.origin); });
 document.getElementById("b").onclick = function () {
   t0 = Date.now(); linhas = [];
   w = window.open("https://bwernerdev.github.io/dashboard-compras/teste-envio.html", "teste-migrar", "width=420,height=320");
   p("window.open: " + (w ? "janela" : "NULL"));
-  setTimeout(function () { p("fim (20 s)"); }, 20000);
+  setTimeout(function () { p("fim (25 s)"); }, 25000);
 };
 </script></body></html>
