@@ -4,7 +4,7 @@
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:5vh auto;padding:0 1rem}pre{background:#eee;color:#111;padding:.7rem;white-space:pre-wrap}</style></head>
 <body>
 <h1>Teste da migração</h1>
-<p>Clique em Testar. Espere 12 segundos e envie o texto abaixo.</p>
+<p>Clique em Testar. Aparece uma janelinha: tire foto/cole o texto dela E o da caixa cinza abaixo.</p>
 <button id="b" style="font-size:1.1rem;padding:.5rem 1rem">Testar</button>
 <pre id="log">(aguardando)</pre>
 <script>
@@ -19,7 +19,7 @@ addEventListener("message", function (e) {
 var w = null;
 document.getElementById("b").onclick = function () {
   t0 = Date.now(); linhas = [];
-  w = window.open("https://bwernerdev.github.io/dashboard-compras/migrar.html", "teste-migrar", "width=420,height=320");
+  w = window.open("https://bwernerdev.github.io/dashboard-compras/teste-envio.html", "teste-migrar", "width=420,height=320");
   p("window.open retornou: " + (w ? "janela" : "NULL (bloqueado)"));
   setTimeout(function () { try { p("janela ainda aberta: " + (w && !w.closed)); } catch (e) { p("erro ao ler janela: " + e.message); } }, 6000);
   setTimeout(function () { p("fim (12 s)"); }, 12000);
